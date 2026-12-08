@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Ornament from '../components/Ornament.astro';
+import Coauthors from '../components/Coauthors.astro';
 import PaperEntry from '../components/PaperEntry.astro';
 
 const papers = (await getCollection('papers')).sort((a, b) => a.data.order - b.data.order);
@@ -29,7 +30,6 @@ const statusLabels = {
 >
   <div class="frame">
     <header class="page-head">
-      <p class="kicker">Papers</p>
       <h1 class="page-title">Research</h1>
       <p class="lede prose">
         I mainly work on networks and information: how the pattern of who is connected to who
@@ -55,7 +55,7 @@ const statusLabels = {
               <p class="meta">
                 <span class="sc">{statusLabels[p.data.status]}</span> · {p.data.year}
                 {p.data.authors.length > 1 &&
-                  ` · with ${p.data.authors.filter((a) => a !== 'Alex Trubey').join(' and ')}`}
+                  <> · with <Coauthors authors={p.data.authors} /></>}
               </p>
               <h3>{p.data.title}</h3>
               {p.data.oneLine && <p class="oneline prose">{p.data.oneLine}</p>}
@@ -69,8 +69,6 @@ const statusLabels = {
 
 <style>
   .lede {
-    font-family: var(--serif);
-    font-style: italic;
     font-size: var(--size-dek);
     color: var(--ink-soft);
     margin-top: var(--space-2);
@@ -105,7 +103,6 @@ const statusLabels = {
   }
 
   .pipeline h3 {
-    font-family: var(--serif);
     font-size: var(--size-h3);
     font-weight: 700;
     line-height: 1.15;

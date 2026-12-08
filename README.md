@@ -1,51 +1,32 @@
-# alex-trubey.github.io
+# Alex Trubey’s website
 
-Source for Alex Trubey's personal site. Astro 6, deployed to GitHub Pages by
-`.github/workflows/deploy.yml` on every push to `main`, plus a daily cron
-(11:23 UTC) that refreshes the Substack RSS strip, plus manual dispatch.
+## Edit the words
 
-## Working on the site
+Open the files below in a text editor. Markdown files have ordinary paragraphs. When a file starts with two lines of three dashes, the lines between them hold titles, links, and settings. Keep those dashes and the field names.
 
+| To change | Edit |
+| --- | --- |
+| Homepage introduction or the three cover features | [Cover copy](src/copy/cover.md). The research sentence goes below the second set of dashes. The paper, project, and essay fields take filenames without the .md ending. |
+| About bio | [About copy](src/copy/about.md). A blank line starts a new paragraph. |
+| Project description | [The Fabric of the NHL](src/content/projects/fabric-of-the-nhl.md). Edit the paragraph below the second set of dashes. |
+| Paper title, abstract, draft link, or order | The paper’s file in [papers](src/content/papers/). The smallest order number comes first. |
+| Featured essays on Writing | The files in [essays](src/content/essays/). Each has a Substack URL, subtitle, excerpt, and rank. The cover uses the chosen essay’s subtitle. |
+| Email, LinkedIn, X, or Instagram | [Contact links](src/data/contact.ts), shared by About and the footer. |
+| Portrait or academic CV | Replace [the portrait](public/images/alex-trubey.webp) or [the CV](public/cv/alex-trubey-cv.pdf) using the same filename. The current academic CV is the September 2026 version. |
+
+**When a draft is ready.** Copy the PDF into [public/papers](public/papers/). In its paper file, add the following field (or add the pdf line under the existing links field), then remove the draft-on-request note. A paper with an abstract appears in the main list. A paper with an empty body appears under Work in progress.
+
+```yaml
+links:
+  pdf: "/papers/your-paper.pdf"
 ```
-npm run dev       # live dev server at localhost:4321
-npm run build     # production build into dist/
-npm run preview   # serve the production build locally
-```
 
-## Where things live
+**When a Substack post goes live.** A fresh build reads the feed for Writing and omits duplicates of the featured essays. To feature a new post, copy an existing essay file and edit its fields. To feature it on the homepage too, set the essay filename in the cover copy. When the feed is unavailable, the build uses the [saved post list](src/data/substack-fallback.json).
 
-- `src/content/papers/` — one markdown file per paper. Body = abstract. A paper
-  with an abstract (any draft, posted or not) renders fully on /research: a
-  collapsible abstract plus a link row. A paper with no abstract appears under
-  "Work in progress" as title + `oneLine`. `links.pdf` adds a "Download PDF"
-  button (files live in `public/papers/`); set it only once the draft is ready
-  to hand out. `note` renders a small line under the buttons, e.g. "Draft
-  available on request." `updated` renders the year as "2024, updated 2026".
-- `src/content/essays/` — hand-curated featured essays for /writing and the
-  cover. `url` must match the Substack permalink (it dedupes against the RSS
-  list). Excerpts are hand-written.
-- `src/content/projects/` — `standalone: true` gets a big entry on /projects;
-  paper-tied projects surface as code links on the paper.
-- `src/lib/substack.ts` — build-time fetch of the Substack feed. On failure it
-  falls back to `src/data/substack-fallback.json`; refresh that snapshot
-  occasionally during normal maintenance.
-- `src/styles/tokens.css` — the whole design system: palette (three accent
-  candidates, sapphire active), type scale, spacing, rules.
-- `public/cv/alex-trubey-cv.pdf` — copied from the latest `~/Documents/Career/`
-  CV PDF when the CV updates (last: `2026_09 Academic_CV.pdf`, 2026-09-10).
-- `public/papers/` — paper PDFs served by the "Download PDF" buttons.
+## Preview and publish
 
-## Fonts
+From this repository, run `npm run dev` and open the local URL it prints. Save an edit to see it in the preview. Run `npm run build` to generate the production site in `dist/`.
 
-Bodoni Moda, Bodoni Moda SC, and Jost, self-hosted at build time by Astro's
-Fonts API (configured in `astro.config.mjs`). No runtime requests to Google.
+GitHub Pages currently serves the manually published `gh-pages` branch. The local preview and a production build both leave the public sites as they are. The custom-domain switch requires the domain owner to change DNS, add `public/CNAME`, and update the site URL in `astro.config.mjs`.
 
-## To do
-
-- GoatCounter analytics: create the account, then uncomment the snippet in
-  `src/layouts/Base.astro` with the real code.
-- Custom domain (alextrubey.com): see the domain-switchover section of the
-  project plan. Requires DNS changes at Squarespace, then `public/CNAME` and a
-  `site` update in `astro.config.mjs`.
-- Note: GitHub pauses scheduled workflows after ~60 days without repo
-  activity and emails a re-enable link. Any commit resets the clock.
+The site uses [Archivo](public/fonts/Archivo-OFL.txt), served locally. Colors, type sizes, and spacing live in [tokens.css](src/styles/tokens.css).

@@ -1,80 +1,31 @@
 ---
-// A hand-placed node-and-edge constellation with diamond nodes: the site's
-// one recurring piece of cover art, tying the deco ornament language to the
-// research subject. Pure static SVG, no runtime JS.
-interface Props {
-  class?: string;
-}
+// Hand-drawn cover illustration. The photo sits in the open space at upper right.
+const points = [
+  [4,144], [36,108], [73,118], [59,160], [94,182], [126,126], [104,83],
+  [159,49], [184,98], [157,180], [202,145], [198,211], [133,241], [79,219],
+  [42,259], [21,208], [119,283], [172,290], [225,264], [256,225], [279,281],
+  [311,312], [354,276], [392,323], [429,281], [472,258], [498,210], [479,160],
+  [517,123], [467,89], [487,39], [438,18], [379,48], [336,14], [299,42],
+  [246,30], [214,67], [151,7], [520,277], [252,339],
+] as const;
 
-const { class: className } = Astro.props;
-
-const nodes: Array<{ x: number; y: number; accent?: boolean }> = [
-  { x: 18, y: 36 },
-  { x: 58, y: 14 },
-  { x: 102, y: 44, accent: true },
-  { x: 150, y: 18 },
-  { x: 196, y: 50 },
-  { x: 74, y: 78 },
-  { x: 128, y: 86, accent: true },
-  { x: 34, y: 96 },
-  { x: 178, y: 104 },
-  { x: 96, y: 122 },
-  { x: 146, y: 128 },
+const paths = [
+  [0,1,2,3,0], [1,6,2,5,6,7,8,5], [7,37], [7,36,8,10,5,9,10],
+  [2,4,3,15,14,13,3], [4,5], [4,9,12,4,13,12,16,13], [14,16],
+  [8,36,35,7], [35,34,33,32,34,36], [10,19,11,9], [10,11,12],
+  [11,18,12,17,16], [17,18,19,20,18,39,20,21,39], [20,22,21],
+  [21,23,22,24,23], [22,25,24], [24,26,25,38], [26,27,28,29,27],
+  [29,30,28], [30,31,29,32,31], [32,33], [27,25],
 ];
-
-const edges: Array<[number, number]> = [
-  [0, 1],
-  [1, 2],
-  [2, 3],
-  [3, 4],
-  [2, 5],
-  [0, 5],
-  [5, 7],
-  [5, 6],
-  [2, 6],
-  [6, 8],
-  [4, 8],
-  [6, 9],
-  [7, 9],
-  [9, 10],
-  [10, 8],
-];
-
-const diamond = (x: number, y: number, r: number) =>
-  `M${x} ${y - r} L${x + r} ${y} L${x} ${y + r} L${x - r} ${y} Z`;
+const hubs = new Set([5, 9, 12, 18, 22, 26, 29, 36]);
 ---
 
-<svg
-  class:list={['motif', className]}
-  viewBox="0 0 214 142"
-  role="img"
-  aria-label="A small network of connected nodes"
->
-  {edges.map(([a, b]) => {
-    const from = nodes[a]!;
-    const to = nodes[b]!;
-    return <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} />;
-  })}
-  {nodes.map((n) => (
-    <path class:list={[{ accent: n.accent }]} d={diamond(n.x, n.y, n.accent ? 5.5 : 4)} />
+<svg viewBox="0 0 524 346" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-opacity=".46" stroke-width="1.2">
+    {paths.map(path => <polyline points={path.map(i => points[i]!.join(',')).join(' ')} />)}
+  </g>
+  {points.map(([x, y], i) => (
+    <circle cx={x} cy={y} r={hubs.has(i) ? 5.8 : 3.4}
+      fill={hubs.has(i) ? 'currentColor' : 'white'} stroke="currentColor" stroke-width="1.5" />
   ))}
 </svg>
-
-<style>
-  .motif line {
-    stroke: var(--accent);
-    stroke-width: 1;
-    opacity: 0.45;
-  }
-
-  .motif path {
-    fill: var(--paper);
-    stroke: var(--ink);
-    stroke-width: 1.4;
-  }
-
-  .motif path.accent {
-    fill: var(--accent);
-    stroke: var(--accent);
-  }
-</style>

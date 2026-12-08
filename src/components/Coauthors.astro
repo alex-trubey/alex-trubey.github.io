@@ -1,0 +1,11 @@
+---
+interface Props {
+  authors: string[];
+}
+const names = Astro.props.authors.filter(name => name !== 'Alex Trubey');
+const websites: Record<string, string> = {
+  'Evan Sadler': 'https://www.evandsadler.com/',
+};
+---
+
+{names.map((name, i) => <>{i > 0 && ' and '}{websites[name] ? <a href={websites[name]}>{name}</a> : name}</>)}

@@ -1,56 +1,35 @@
 ---
-import Rule from './Rule.astro';
-
-const year = new Date().getFullYear();
+import { email, socialLinks } from '../data/contact';
 
 const links = [
-  { href: 'mailto:ajtrubey@gmail.com', label: 'ajtrubey@gmail.com' },
+  { href: 'mailto:' + email, label: 'Email' },
   { href: 'https://github.com/alex-trubey', label: 'GitHub' },
-  { href: 'https://www.linkedin.com/in/alex-trubey/', label: 'LinkedIn' },
   { href: 'https://alextrubey.substack.com', label: 'Substack' },
-  { href: 'https://x.com/alextrubey01', label: 'X' },
+  ...socialLinks,
 ];
 ---
 
 <footer class="frame">
-  <Rule variant="double" />
-  <div class="row links">
-    {links.map((l, i) => (
-      <>
-        {i > 0 && <span class="sep" aria-hidden="true">·</span>}
-        <a href={l.href}>{l.label}</a>
-      </>
-    ))}
+  <div class="footer-inner">
+    <p>© {new Date().getFullYear()} Alex Trubey</p>
+    <nav aria-label="Contact and social links">
+      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
   </div>
-  <p class="row colophon">© {year} Alex Trubey</p>
 </footer>
 
 <style>
-  footer {
-    margin-top: var(--space-6);
-    padding-bottom: var(--space-4);
-  }
-
-  .links {
+  footer { margin-top: var(--space-5); }
+  .footer-inner {
     display: flex;
+    align-items: baseline;
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    padding-top: var(--space-2);
-    font-family: var(--sans);
-    font-size: var(--size-meta);
-    font-weight: 400;
-    letter-spacing: 0.04em;
+    gap: 1rem 2rem;
+    border-top: 1px solid var(--ink);
+    padding-block: 1.35rem 2rem;
+    font-size: .89rem;
   }
-
-  .sep {
-    color: var(--accent);
-  }
-
-  .colophon {
-    margin-top: var(--space-2);
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: var(--size-meta);
-    color: var(--ink-faint);
-  }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; }
+  p { color: var(--ink-faint); }
 </style>

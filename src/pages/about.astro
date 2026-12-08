@@ -1,82 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import NetworkMotif from '../components/NetworkMotif.astro';
+import { Content as Bio } from '../copy/about.md';
+import { cv, email, socialLinks } from '../data/contact';
 ---
 
-<Base
-  title="About · Alex Trubey"
-  description="Alex Trubey is a PhD student in economics at the University of Toronto, working on networks and information."
-  active="about"
->
+<Base title="About · Alex Trubey" description="Alex Trubey is a PhD student in economics at the University of Toronto, working on networks and information." active="about">
   <div class="frame">
-    <header class="page-head">
-      <p class="kicker">The author</p>
-      <h1 class="page-title">About</h1>
-    </header>
-
+    <header class="page-head"><h1 class="page-title">About</h1></header>
     <div class="cols">
-      <div class="bio prose">
-        <p>
-          I am a PhD student in economics at the University of Toronto, working on networks and
-          information: how the pattern of who connects to who shapes what markets know, what they
-          reward, and who gets ahead.
-        </p>
-        <p>
-          Before Toronto I completed an MA at Columbia, where I wrote a theory of endogenous
-          network formation in information markets under Evan Sadler, and a BA at Chung-Ang
-          University in Seoul, where I mapped the collaboration networks of YouTube creators.
-        </p>
-        <p>
-          Hockey, and sports analytics in general, is my other interest.
-          <a href="https://alex-trubey.github.io/fabric-of-the-nhl/">The Fabric of the NHL</a>, an
-          interactive map of every teammate relationship in the modern league, is the first public
-          piece of that work.
-        </p>
-        <p>
-          I also write (as often as I can) about everything and anything else on my Substack,
-          <a href="https://alextrubey.substack.com">No Fixed Position</a>.
-        </p>
-        <p class="actions">
-          <a class="btn" href="/cv/alex-trubey-cv.pdf">Curriculum Vitae (PDF)</a>
-          <a class="btn" href="mailto:ajtrubey@gmail.com">ajtrubey@gmail.com</a>
-        </p>
+      <div class="bio">
+        <div class="prose"><Bio /></div>
+        <div class="actions">
+          <a class="btn" href={cv}>Curriculum vitae (PDF)</a>
+          <a href={'mailto:' + email}>{email}</a>
+        </div>
+        <nav class="socials" aria-label="Social profiles">
+          {socialLinks.map(({ label, href }) => <a href={href}>{label} <span aria-hidden="true">↗</span></a>)}
+        </nav>
       </div>
-      <NetworkMotif class="about-motif" />
+      <img class="portrait" src="/images/alex-trubey.webp" width="1000" height="1000" alt="Alex Trubey" />
     </div>
   </div>
 </Base>
 
 <style>
-  .cols {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: var(--space-5);
-    align-items: start;
-    padding-block: var(--space-2) var(--space-4);
-  }
-
-  .actions {
-    display: flex;
-    gap: 0.7rem;
-    flex-wrap: wrap;
-    margin-top: var(--space-4);
-  }
-
-  .cols :global(.about-motif) {
-    max-width: 300px;
-    width: 100%;
-    justify-self: end;
-    margin-top: var(--space-2);
-  }
-
-  @media (max-width: 860px) {
-    .cols {
-      grid-template-columns: 1fr;
-    }
-
-    .cols :global(.about-motif) {
-      max-width: 230px;
-      justify-self: start;
-    }
+  .cols { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(2rem, 7vw, 6rem); align-items: start; }
+  .portrait { width: 100%; height: auto; max-width: 25rem; justify-self: end; }
+  .bio .prose { font-size: clamp(1.06rem, 1.5vw, 1.2rem); }
+  .actions, .socials { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: baseline; }
+  .actions { margin-top: 2rem; font-size: .95rem; }
+  .actions a:not(.btn) { text-decoration: underline; text-underline-offset: .2em; }
+  .socials { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; font-size: 1.18rem; font-weight: 570; }
+  .socials span { font-size: .85em; color: var(--accent); }
+  @media (max-width: 700px) {
+    .cols { display: flex; flex-direction: column; gap: 1.5rem; }
+    .portrait { order: -1; width: min(64vw, 17rem); }
   }
 </style>

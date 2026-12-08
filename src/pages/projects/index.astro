@@ -20,13 +20,12 @@ const companions = projects.filter((p) => !p.data.standalone);
 >
   <div class="frame">
     <header class="page-head">
-      <p class="kicker">Built things</p>
       <h1 class="page-title">Projects</h1>
     </header>
 
     {standaloneEntries.map(({ project, Content }) => (
       <article class="standalone">
-        <p class="kicker">Project ◆ {project.data.year}</p>
+        <p class="kicker">Project · {project.data.year}</p>
         <h2>
           <a href={project.data.live ?? project.data.repo}>{project.data.title}</a>
         </h2>
@@ -55,7 +54,7 @@ const companions = projects.filter((p) => !p.data.standalone);
                 {p.data.paper && (
                   <>
                     {' · '}
-                    <a href="/research/">See the paper →</a>
+                    <a href={'/research/#' + p.data.paper.id}>See the paper →</a>
                   </>
                 )}
               </p>
@@ -73,7 +72,6 @@ const companions = projects.filter((p) => !p.data.standalone);
   }
 
   .standalone h2 {
-    font-family: var(--serif);
     font-size: var(--size-feature);
     font-weight: 700;
     line-height: 1.08;
@@ -82,8 +80,6 @@ const companions = projects.filter((p) => !p.data.standalone);
   }
 
   .tagline {
-    font-family: var(--serif);
-    font-style: italic;
     font-size: var(--size-dek);
     color: var(--ink-soft);
     margin-top: 0.5rem;
@@ -116,7 +112,6 @@ const companions = projects.filter((p) => !p.data.standalone);
   }
 
   .companions h3 {
-    font-family: var(--serif);
     font-size: 1.25rem;
     font-weight: 700;
   }

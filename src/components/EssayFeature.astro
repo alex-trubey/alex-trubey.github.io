@@ -11,16 +11,15 @@ const { title, subtitle, url, date, excerpt } = essay.data;
 ---
 
 <article class="feature">
-  <p class="kicker">Essay ◆ {formatDate(date)}</p>
-  <h3><a href={url}>{title}</a></h3>
+  <p class="kicker">Essay · {formatDate(date)}</p>
+  <h2><a href={url}>{title}</a></h2>
   {subtitle && <p class="subtitle">{subtitle}</p>}
   <p class="excerpt prose">{excerpt}</p>
   <a class="read meta" href={url}>Read on Substack →</a>
 </article>
 
 <style>
-  .feature h3 {
-    font-family: var(--serif);
+  .feature h2 {
     font-size: var(--size-feature);
     font-weight: 700;
     line-height: 1.08;
@@ -29,8 +28,6 @@ const { title, subtitle, url, date, excerpt } = essay.data;
   }
 
   .subtitle {
-    font-family: var(--serif);
-    font-style: italic;
     font-size: var(--size-dek);
     color: var(--ink-soft);
     margin-top: 0.5rem;

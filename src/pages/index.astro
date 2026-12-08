@@ -1,264 +1,130 @@
 ---
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Rule from '../components/Rule.astro';
-import Ornament from '../components/Ornament.astro';
 import NetworkMotif from '../components/NetworkMotif.astro';
-import PostList from '../components/PostList.astro';
-import { getSubstackPosts } from '../lib/substack';
+import { Content as Intro, frontmatter as cover } from '../copy/cover.md';
+import { cv } from '../data/contact';
 
-const posts = await getSubstackPosts(4);
+const [paper, project, essay] = await Promise.all([
+  getEntry('papers', cover.paper),
+  getEntry('projects', cover.project),
+  getEntry('essays', cover.essay),
+]);
+if (!paper || !project || !essay) {
+  throw new Error('Check the paper, project, and essay filenames in src/copy/cover.md.');
+}
+
+const features = [
+  { label: 'Working paper', title: paper.data.title, summary: cover.paperSummary,
+    href: '/research/#' + paper.id, action: 'View paper' },
+  { label: 'Project', title: project.data.title, summary: cover.projectSummary,
+    href: project.data.live ?? project.data.repo ?? '/projects/', action: 'View project' },
+  { label: 'Writing', title: essay.data.title, summary: essay.data.subtitle ?? essay.data.excerpt,
+    href: essay.data.url, action: 'Read on Substack' },
+];
 ---
 
-<Base
-  cover
-  title="Alex Trubey"
-  description="Economist studying how relationships shape economic life, in markets and on the ice. PhD student in economics at the University of Toronto."
->
-  <div class="frame cover-frame">
-    <p class="folio top">
-      <span>Networks · Information · Sports</span>
-      <span>Toronto · MMXXVI</span>
-    </p>
-
-    <h1 class="masthead-name">Alex Trubey</h1>
-
-    <Rule variant="double" />
-    <nav class="coverlines" aria-label="Primary">
-      <a href="/research/">Research</a>
-      <span aria-hidden="true">◆</span>
-      <a href="/writing/">Writing</a>
-      <span aria-hidden="true">◆</span>
-      <a href="/projects/">Projects</a>
-      <span aria-hidden="true">◆</span>
-      <a href="/about/">About</a>
-    </nav>
-    <Rule variant="hairline" />
-
-    <section class="stand">
-      <p class="standfirst">
-        I study how relationships shape <span class="nobr">economic life,</span> in markets and on
-        the ice.
-      </p>
-      <NetworkMotif class="stand-motif" />
-    </section>
-
-    <section class="grid">
-      <article class="lead">
-        <div class="lead-inner">
-          <p class="kicker">Working paper ◆ 2026</p>
-          <h2>
-            <a href="/research/#information-markets">
-              Endogenous Network Formation in Information Markets
-            </a>
-          </h2>
-          <p class="dek">
-            Suppliers choose content quality and consumers choose whom to follow. Verification
-            tools that raise quality on a fixed network can lower it once consumers rewire their
-            links, tipping the market toward free-riding.
-          </p>
-          <a class="btn" href="/research/#information-markets">Read the abstract</a>
+<Base cover title="Alex Trubey" description="Alex Trubey is a PhD student in economics at the University of Toronto researching social and economic relationships in markets and in sports.">
+  <div class="frame">
+    <section class="cover">
+      <div class="intro">
+        <h1>Alex Trubey</h1>
+        <p class="role">{cover.role}</p>
+        <div class="focus"><Intro /></div>
+        <div class="bio-links">
+          <a href="/about/">About me <span aria-hidden="true">→</span></a>
+          <a href={cv}>CV <span class="filetype">(PDF)</span></a>
         </div>
-      </article>
-
-      <div class="rail">
-        <article>
-          <p class="kicker">Project</p>
-          <h3><a href="https://alex-trubey.github.io/fabric-of-the-nhl/">The Fabric of the NHL</a></h3>
-          <p class="railline">
-            Roughly 2,400 players and 230,000 teammate ties in the modern NHL, on one interactive
-            map.
-          </p>
-        </article>
-        <Ornament class="rail-orn" />
-        <article>
-          <p class="kicker">Writing</p>
-          <h3><a href="https://alextrubey.substack.com/p/heading-north">Heading North</a></h3>
-          <p class="railline">Navigating PhD admissions, from one student's perspective.</p>
-        </article>
+      </div>
+      <div class="art">
+        <NetworkMotif />
+        <img src="/images/alex-trubey.webp" width="1000" height="1000" alt="Alex Trubey" fetchpriority="high" />
       </div>
     </section>
 
-    <section class="latest">
-      <Rule variant="double" />
-      <div class="latest-head">
-        <h2 class="sc-head">Latest from No Fixed Position</h2>
-        <a class="archive kicker" href="https://alextrubey.substack.com/archive">Full archive →</a>
-      </div>
-      <PostList posts={posts} />
+    <section class="features" aria-label="Featured work">
+      {features.map(({ label, title, summary, href, action }) => (
+        <article>
+          <p class="kicker">{label}</p>
+          <h2><a href={href}>{title}</a></h2>
+          <p class="summary">{summary}</p>
+          <a class="action" href={href}>{action} <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
     </section>
   </div>
 </Base>
 
 <style>
-  /* The cover is a size container so the masthead can scale with the frame's
-     inner width (cqw) and always sit on one line. */
-  .cover-frame {
-    container-type: inline-size;
-  }
-
-  .top {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-    padding-block: 0.7rem;
-    border-bottom: var(--rule-hairline) solid var(--line);
-  }
-
-  .masthead-name {
-    font-family: var(--serif);
-    font-weight: 800;
-    font-size: var(--size-masthead); /* fallback for browsers without cqw */
-    font-size: min(12.6cqw, 9.5rem);
-    text-transform: uppercase;
-    letter-spacing: 0.015em;
-    line-height: 1;
-    text-align: center;
-    white-space: nowrap;
-    padding-block: var(--space-3) var(--space-2);
-  }
-
-  .coverlines {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: clamp(0.8rem, 2.5vw, 1.6rem);
-    padding-block: 0.75rem;
-    font-family: var(--sans);
-    font-size: var(--size-kicker);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: var(--track-caps-wide);
-  }
-
-  .coverlines span {
-    color: var(--accent);
-    font-size: 0.55rem;
-  }
-
-  .stand {
+  .cover {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: var(--space-4);
+    grid-template-columns: 1.08fr 1fr;
+    gap: 1.25rem;
     align-items: center;
-    padding-block: var(--space-5);
+    padding-block: clamp(2rem, 4.2vw, 4.25rem);
   }
-
-  .standfirst {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(1.3rem, 2.5vw, 1.85rem);
-    line-height: 1.3;
-    max-width: 40ch;
+  .intro { container-type: inline-size; }
+  h1 {
+    font-size: 19cqw;
+    font-weight: 780;
+    letter-spacing: -.065em;
+    word-spacing: .025em;
+    line-height: 1;
+    margin-left: -.055em;
+    margin-bottom: clamp(1.3rem, 2.6vw, 2.1rem);
+  }
+  .role {
+    max-width: 27ch;
+    font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+    font-weight: 520;
+    letter-spacing: -.035em;
+    line-height: 1.18;
     text-wrap: balance;
   }
+  .focus { max-width: 39ch; margin-top: .85rem; color: var(--ink-soft); }
+  .bio-links { display: flex; align-items: baseline; gap: 1.6rem; margin-top: 1.35rem; font-size: .92rem; }
+  .bio-links a, .action { color: var(--accent); font-weight: 600; }
+  .bio-links a:hover, .action:hover { text-decoration: underline; text-underline-offset: .22em; }
+  .filetype { font-size: .78rem; font-weight: 450; }
 
-  .nobr {
-    white-space: nowrap;
-  }
-
-  .stand :global(.stand-motif) {
-    max-width: 330px;
-    width: 100%;
-    justify-self: end;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: 1.7fr 1fr;
-    gap: var(--space-4);
-    align-items: start;
-  }
-
-  /* Deco double frame: solid outer border, hairline inner echo. */
-  .lead {
-    position: relative;
-    border: 1px solid var(--ink);
-  }
-
-  .lead::before {
-    content: '';
+  .art { position: relative; color: var(--accent); }
+  .art img {
     position: absolute;
-    inset: 7px;
-    border: var(--rule-hairline) solid var(--line);
-    pointer-events: none;
+    left: 45%;
+    top: 12.5%;
+    width: 43%;
+    height: 60%;
+    object-fit: cover;
+    outline: 6px solid white;
   }
-
-  .lead-inner {
-    position: relative;
-    padding: clamp(1.5rem, 3.5vw, 2.6rem);
-  }
-
-  .lead h2 {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  .features { display: grid; grid-template-columns: 1.38fr 1fr .94fr; border-top: 2px solid var(--ink); }
+  article { display: flex; flex-direction: column; align-items: start; padding: 1.6rem 1.8rem 0; }
+  article:first-child { padding-left: 0; }
+  article:last-child { padding-right: 0; }
+  article + article { border-left: 1px solid var(--line); }
+  h2 {
+    margin-top: .95rem;
+    font-size: clamp(1.5rem, 2.6vw, 2.35rem);
+    font-weight: 660;
+    letter-spacing: -.048em;
     line-height: 1.08;
-    margin-top: 0.5rem;
-    max-width: 20ch;
+    text-wrap: balance;
   }
-
-  .dek {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: var(--size-dek);
-    color: var(--ink-soft);
-    margin-block: var(--space-2) var(--space-3);
-    max-width: 44ch;
+  .summary { font-size: 1rem; color: var(--ink-soft); margin-block: .85rem 1.45rem; max-width: 40ch; }
+  .action { font-size: .88rem; margin-top: auto; }
+  @media (max-width: 800px) {
+    .cover { grid-template-columns: 1fr .84fr; gap: .7rem; }
+    article { padding-inline: 1rem; }
   }
-
-  .rail article h3 {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: var(--size-h3);
-    line-height: 1.15;
-    margin-top: 0.4rem;
-  }
-
-  .railline {
-    font-family: var(--serif);
-    font-style: italic;
-    color: var(--ink-soft);
-    font-size: 1rem;
-    margin-top: 0.5rem;
-  }
-
-  .rail :global(.rail-orn) {
-    margin-block: var(--space-3);
-  }
-
-  .latest {
-    margin-top: var(--space-6);
-  }
-
-  .latest-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-    padding-block: var(--space-2) var(--space-1);
-  }
-
-  .archive:hover {
-    color: var(--accent-deep);
-  }
-
-  @media (max-width: 860px) {
-    .stand,
-    .grid {
-      grid-template-columns: 1fr;
-    }
-
-    .stand {
-      padding-block: var(--space-4);
-      gap: var(--space-3);
-    }
-
-    .stand :global(.stand-motif) {
-      max-width: 250px;
-      justify-self: start;
-    }
+  @media (max-width: 640px) {
+    .cover { grid-template-columns: 1fr; padding-block: 2rem 1.2rem; gap: .8rem; }
+    h1 { font-size: min(19cqw, 5.6rem); }
+    .role { max-width: 30ch; }
+    .art { width: min(100%, 25rem); justify-self: center; }
+    .features { grid-template-columns: 1fr; }
+    article, article:first-child, article:last-child { padding: 1.4rem 0; }
+    article + article { border-left: 0; border-top: 1px solid var(--line); }
+    h2 { max-width: 26ch; }
+    .summary { margin-bottom: 1rem; }
   }
 </style>
