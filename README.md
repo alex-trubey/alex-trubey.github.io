@@ -27,6 +27,6 @@ links:
 
 From this repository, run `npm run dev` and open the local URL it prints. Save an edit to see it in the preview. Run `npm run build` to generate the production site in `dist/`.
 
-GitHub Pages currently serves the manually published `gh-pages` branch. The local preview and a production build both leave the public sites as they are. The custom-domain switch requires the domain owner to change DNS, add `public/CNAME`, and update the site URL in `astro.config.mjs`.
+GitHub Pages serves the manually published `gh-pages` branch. Publish the contents of `dist/`, including the `CNAME` file for alextrubey.com, and keep `.nojekyll` at the branch root. DreamHost manages the DNS records. The NHL map has its own repository and shares the domain at `/fabric-of-the-nhl/`.
 
 The site uses [Archivo](public/fonts/Archivo-OFL.txt), served locally. Colors, type sizes, and spacing live in [tokens.css](src/styles/tokens.css).

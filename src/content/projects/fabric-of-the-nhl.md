@@ -3,7 +3,7 @@ title: "The Fabric of the NHL"
 tagline: "An interactive map of who knows who in hockey's top league"
 year: 2026
 repo: "https://github.com/alex-trubey/fabric-of-the-nhl"
-live: "https://alex-trubey.github.io/fabric-of-the-nhl/"
+live: "https://alextrubey.com/fabric-of-the-nhl/"
 standalone: true
 order: 1
 ---
