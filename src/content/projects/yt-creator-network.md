@@ -1,5 +1,5 @@
 ---
-title: "yt-creator-network"
+title: "The YouTube Creator Network"
 tagline: "Replication archive for the YouTube creator economy paper"
 year: 2026
 repo: "https://github.com/alex-trubey/yt-creator-network"

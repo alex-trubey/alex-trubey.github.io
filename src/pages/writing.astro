@@ -23,7 +23,7 @@ const rest = posts.filter((p) => !curated.has(normalizeUrl(p.url)));
     <header class="page-head">
       <p class="kicker">No Fixed Position</p>
       <h1 class="page-title">Writing</h1>
-      <p class="lede prose">
+      <p class="lede">
         I write at <a href="https://alextrubey.substack.com">No Fixed Position</a>, a Substack
         about academia, athletics, and the rest of it.
       </p>
@@ -54,6 +54,7 @@ const rest = posts.filter((p) => !curated.has(normalizeUrl(p.url)));
 
 <style>
   .lede {
+    text-wrap: balance;
     font-size: var(--size-dek);
     color: var(--ink-soft);
     margin-top: var(--space-2);

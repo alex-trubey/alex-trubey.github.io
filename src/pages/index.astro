@@ -38,7 +38,6 @@ const features = [
       </div>
       <div class="art">
         <NetworkMotif />
-        <img src="/images/alex-trubey.webp" width="1000" height="1000" alt="Alex Trubey" fetchpriority="high" />
       </div>
     </section>
 
@@ -87,16 +86,7 @@ const features = [
   .bio-links a:hover, .action:hover { text-decoration: underline; text-underline-offset: .22em; }
   .filetype { font-size: .78rem; font-weight: 450; }
 
-  .art { position: relative; color: var(--accent); }
-  .art img {
-    position: absolute;
-    left: 45%;
-    top: 12.5%;
-    width: 43%;
-    height: 60%;
-    object-fit: cover;
-    outline: 6px solid white;
-  }
+  .art { color: var(--accent); }
   .features { display: grid; grid-template-columns: 1.38fr 1fr .94fr; border-top: 2px solid var(--ink); }
   article { display: flex; flex-direction: column; align-items: start; padding: 1.6rem 1.8rem 0; }
   article:first-child { padding-left: 0; }
